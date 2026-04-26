@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Lavado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Registro de Lavado</h1>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" id="registro-tab" data-toggle="tab" href="#registro">REGISTRO</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="busqueda-tab" data-toggle="tab" href="#busqueda">BÚSQUEDA Y CONSULTA</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="estadistica-tab" data-toggle="tab" href="#estadistica">ESTADÍSTICA</a>
+            </li>
+        </ul>
+        
+        <div class="tab-content">
+            <!-- PESTAÑA 1: REGISTRO -->
+            <div class="tab-pane fade show active" id="registro">
+                <h2 class="mt-4">Registro</h2>
+                <form id="registro-form">
+                    <div class="form-group">
+                        <label for="matricula">Matrícula:</label>
+                        <input type="text" class="form-control" id="matricula" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo-lavado">Tipo de Lavado:</label>
+                        <select class="form-control" id="tipo-lavado" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="En Espera">En Espera</option>
+                            <option value="Lav. Taller">Lav. Taller</option>
+                            <option value="Lav. Carroceria">Lav. Carrocería</option>
+                            <option value="Lav. VN">Lav. VN</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación:</label>
+                        <select class="form-control" id="ubicacion" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="INTERIOR">INTERIOR</option>
+                            <option value="CAMPA">CAMPA</option>
+                            <option value="CAMPITA">CAMPITA</option>
+                            <option value="ISLETA">ISLETA</option>
+                            <option value="ACERA">ACERA</option>
+                            <option value="C/ ANT. CABEZON">C/ ANT. CABEZÓN</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar Registros</button>
+                </form>
+            </div>
+
+            <!-- PESTAÑA 2: BÚSQUEDA Y CONSULTA -->
+            <div class="tab-pane fade" id="busqueda">
+                <h2 class="mt-4">Búsqueda y Consulta</h2>
+                <div class="form-group">
+                    <label for="filtro">Filtrar por:</label>
+                    <select class="form-control" id="filtro">
+                        <option value="diario">Diario</option>
+                        <option value="semanal">Semanal</option>
+                        <option value="mensual">Mensual</option>
+                        <option value="anual">Anual</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary mb-3" id="buscar">Buscar</button>
+                <table class="table table-striped" id="resultados">
+                    <thead>
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Tipo de Lavado</th>
+                            <th>Ubicación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PESTAÑA 3: ESTADÍSTICA -->
+            <div class="tab-pane fade" id="estadistica">
+                <h2 class="mt-4">Estadística</h2>
+                <canvas id="chart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // Chart.js - Gráfica de Trabajos Realizados
+        var ctx = document.getElementById('chart').getContext('2d');
+        var chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
+                datasets: [{
+                    label: 'Trabajos Realizados',
+                    data: [12, 19, 3, 5, 2, 3],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
